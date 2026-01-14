@@ -1,0 +1,72 @@
+{
+  "edge": [
+    {
+      "csv_path": "data_original/goodreads_has_interaction.csv",
+      "type": "HAS_INTERACTION",
+      "props": ["timestamp"],
+      "start_vertex": {
+        "csv_path": "data_original/goodreads_user.csv",
+        "id": "user_id",
+        "label": "User",
+        "props": []
+      },
+      "end_vertex": {
+        "csv_path": "data_original/goodreads_book.csv",
+        "id": "book_id",
+        "label": "Book",
+        "props": []
+      }
+    },
+    {
+      "csv_path": "data_original/goodreads_authored_by.csv",
+      "type": "AUTHORED_BY",
+      "props": [],
+      "start_vertex": {
+        "csv_path": "data_original/goodreads_book.csv",
+        "id": "book_id",
+        "label": "Book",
+        "props": ["title", "average_rating"]
+      },
+      "end_vertex": {
+        "csv_path": "data_original/goodreads_author.csv",
+        "id": "end_id",
+        "label": "Author",
+        "props": []
+      }
+    },
+    {
+      "csv_path": "data_original/goodreads_has_review.csv",
+      "type": "HAS_REVIEW",
+      "props": [],
+      "start_vertex": {
+        "csv_path": "data_original/goodreads_book.csv",
+        "id": "book_id",
+        "label": "Book",
+        "props": ["title", "average_rating"]
+      },
+      "end_vertex": {
+        "csv_path": "data_original/goodreads_review.csv",
+        "id": "review_id",
+        "label": "Review",
+        "props": ["review_text", "review_rating"]
+      }
+    },
+    {
+      "csv_path": "data_original/goodreads_written_by.csv",
+      "type": "WRITTEN_BY",
+      "props": [],
+      "start_vertex": {
+        "csv_path": "data_original/goodreads_review.csv",
+        "id": "review_id",
+        "label": "Review",
+        "props": ["review_text", "review_rating"]
+      },
+      "end_vertex": {
+        "csv_path": "data_original/goodreads_user.csv",
+        "id": "user_id",
+        "label": "User",
+        "props": []
+      }
+    }
+  ]
+}

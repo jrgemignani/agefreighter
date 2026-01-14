@@ -1,0 +1,72 @@
+{
+  "edge": [
+    {
+      "csv_path": "data/user_book_interaction_edges_10m.csv",
+      "type": "HAS_INTERACTION",
+      "props": ["timestamp"],
+      "start_vertex": {
+        "csv_path": "data/users.csv",
+        "id": "user_id",
+        "label": "User",
+        "props": []
+      },
+      "end_vertex": {
+        "csv_path": "data/books.csv",
+        "id": "book_id",
+        "label": "Book",
+        "props": []
+      }
+    },
+    {
+      "csv_path": "data/book_author_edges.csv",
+      "type": "AUTHORED_BY",
+      "props": [],
+      "start_vertex": {
+        "csv_path": "data/books.csv",
+        "id": "book_id",
+        "label": "Book",
+        "props": ["title", "average_rating"]
+      },
+      "end_vertex": {
+        "csv_path": "data/book_author_edges.csv",
+        "id": "end_id",
+        "label": "Author",
+        "props": []
+      }
+    },
+    {
+      "csv_path": "data/book_review_edges.csv",
+      "type": "HAS_REVIEW",
+      "props": [],
+      "start_vertex": {
+        "csv_path": "data/books.csv",
+        "id": "book_id",
+        "label": "Book",
+        "props": ["title", "average_rating"]
+      },
+      "end_vertex": {
+        "csv_path": "data/reviews.csv",
+        "id": "review_id",
+        "label": "Review",
+        "props": ["review_text", "review_rating"]
+      }
+    },
+    {
+      "csv_path": "data/review_user_edges.csv",
+      "type": "WRITTEN_BY",
+      "props": [],
+      "start_vertex": {
+        "csv_path": "data/reviews.csv",
+        "id": "review_id",
+        "label": "Review",
+        "props": ["review_text", "review_rating"]
+      },
+      "end_vertex": {
+        "csv_path": "data/users.csv",
+        "id": "user_id",
+        "label": "User",
+        "props": []
+      }
+    }
+  ]
+}
